@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>出口锂电包装 · 云端图片批量上传</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">ELBP</div>
+    <div>
+      <h1>云端图片批量上传</h1>
+      <p>单一窗口「信息补录 / 随附单据」· 自动取图上传</p>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <span id="runId" class="run-id">未开始</span>
+    <span id="statusBadge" class="badge badge-idle">空闲</span>
+  </div>
+</header>
+
+<main>
+  <!-- 第一行：操作 + 当前状态 -->
+  <div class="row row-top">
+    <section class="panel panel-control">
+      <h2>操作</h2>
+      <div class="btn-grid">
+        <button id="btnStart" class="btn btn-primary">开始执行</button>
+        <button id="btnStop" class="btn btn-danger" disabled>停止</button>
+        <button id="btnOpenLogs" class="btn btn-ghost">打开日志目录</button>
+      </div>
+      <div class="options batch-options">
+        <label class="field-inline"><span>指定生产批次号</span></label>
+        <input type="text" id="batchNo" class="text-input" placeholder="留空 = 处理全部暂存批次" />
+      </div>
+      <div class="options date-options">
+        <label class="switch switch-sm">
+          <input type="checkbox" id="bgMode" checked />
+          <span>后台运行（最小化浏览器，不抢鼠标）</span>
+        </label>
+        <p class="tip tip-sm" id="bgHint">
+          勾选后浏览器窗口自动最小化，你可以正常办公；需要输卡密码或确认时才弹回前台。
+        </p>
+      </div>
+      <div class="options date-options">
+        <label class="switch switch-sm">
+          <input type="checkbox" id="useDateRange" />
+          <span>自定义通知时间</span>
+        </label>
+        <div class="date-row">
+          <input type="date" id="dateStart" />
+          <span class="date-sep">至</span>
+          <input type="date" id="dateEnd" />
+          <button id="btnSaveDates" class="btn btn-sm btn-ghost">保存</button>
+        </div>
+        <p class="tip tip-sm" id="dateHint">不勾选时按“三个月”查询。</p>
+      </div>
+      <p class="tip">
+        点“开始执行”后程序会先自检环境（浏览器、海关、云端接口），
+        异常会直接提示；正常则自动开始处理。<b>请提前登录单一窗口</b>。
+      </p>
+    </section>
+
+    <section class="panel panel-status">
+      <h2>当前状态</h2>
+      <div id="userBanner" class="banner hidden">
+        <div class="banner-text">
+          <strong>需要您操作</strong>
+          <p id="userReason"></p>
+        </div>
+        <button id="btnResume" class="btn btn-warn">继续执行</button>
+      </div>
+      <div class="status-main">
+        <div class="status-line">
+          <span class="label">阶段</span>
+          <span id="stage" class="value">空闲</span>
+        </div>
+        <div class="status-line">
+          <span class="label">进度</span>
+          <span id="message" class="value">尚未开始</span>
+        </div>
+        <div class="status-line small">
+          <span class="label">当前</span>
+          <span id="current" class="value">—</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 第二行：统计 -->
+  <div class="stats">
+    <div class="stat"><span class="stat-label">批次</span><span id="statRecords" class="stat-value">0 / 0</span></div>
+    <div class="stat"><span class="stat-label">箱号</span><span id="statBoxes" class="stat-value">0 / 0</span></div>
+    <div class="stat"><span class="stat-label">已上传</span><span id="statUploaded" class="stat-value ok">0</span></div>
+    <div class="stat"><span class="stat-label">跳过</span><span id="statSkipped" class="stat-value warn">0</span></div>
+    <div class="stat"><span class="stat-label">失败</span><span id="statFailed" class="stat-value err">0</span></div>
+  </div>
+
+  <!-- 第三行：日志 -->
+  <section class="panel panel-logs">
+    <div class="log-head">
+      <h2>运行日志 <span id="logMode" class="log-mode">实时</span></h2>
+      <div class="log-tools">
+        <select id="levelFilter">
+          <option value="">全部级别</option>
+          <option value="error">只看失败</option>
+          <option value="warn">只看警告</option>
+          <option value="ok">只看成功</option>
+          <option value="step">只看步骤</option>
+        </select>
+        <label class="switch switch-sm">
+          <input type="checkbox" id="autoScroll" checked />
+          <span>自动滚动</span>
+        </label>
+        <select id="runSelect" class="run-select">
+          <option value="">历史运行…</option>
+        </select>
+        <button id="btnLoadRun" class="btn btn-sm btn-ghost">查看</button>
+        <button id="btnBackLive" class="btn btn-sm btn-ghost hidden">回到实时</button>
+        <button id="btnDownloadRun" class="btn btn-sm btn-ghost hidden">下载日志</button>
+        <button id="btnClear" class="btn btn-sm btn-ghost">清屏</button>
+      </div>
+    </div>
+    <div class="table-wrap" id="logWrap">
+      <table class="log-table">
+        <thead>
+          <tr><th class="col-time">时间</th><th class="col-level">级别</th><th class="col-stage">阶段</th><th>内容</th></tr>
+        </thead>
+        <tbody id="logBody"></tbody>
+      </table>
+      <div id="logEmpty" class="empty">暂无日志。点击“开始执行”后这里会实时显示每一步。</div>
+    </div>
+    <div class="log-foot">
+      <span id="logCount">0 条</span>
+      <span id="paths"></span>
+    </div>
+  </section>
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

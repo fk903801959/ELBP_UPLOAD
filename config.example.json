@@ -1,0 +1,129 @@
+{
+  "app": {
+    "host": "127.0.0.1",
+    "port": 8765,
+    "open_browser": true
+  },
+  "browser": {
+    "cdp_url": "http://127.0.0.1:9222",
+    "user_data_dir": "./browser-profiles",
+    "channel": "chrome",
+    "slow_mo_ms": 120,
+    "default_timeout_ms": 25000,
+    "download_dir": "./downloads",
+    "log_dir": "./logs",
+    "snapshot_dir": "./logs/snapshots",
+    "debug_keep_open": true,
+    "auto_launch": true,
+    "prefer_default_browser": true,
+    "background_mode": true,
+    "quiet_ms": 900,
+    "mute_dialog": false,
+    "clear_cache_on_finish": true
+  },
+  "customs": {
+    "url": "https://swapp.singlewindow.cn/deskserver/sw/deskIndex?menu_id=dec001",
+    "menu_path": [
+      "货物申报",
+      "商品检验",
+      "出口锂电包装",
+      "信息补录"
+    ],
+    "status_value": "暂存",
+    "status_code": "1",
+    "time_mode": "preset",
+    "time_range": "三个月",
+    "date_start": "",
+    "date_end": "",
+    "category_prefix": "包装外观各面图片",
+    "strict_filter": true,
+    "max_records": 0,
+    "step_timeout_ms": 25000,
+    "entry_url": "https://swapp.singlewindow.cn/elbpwebserver/sw/elbp/view/reUploadQuery?ngBasePath=https%3A%2F%2Fswapp.singlewindow.cn%3A443%2Felbpwebserver%2F"
+  },
+  "sci": {
+    "url": "https://sci.desaybattery.com/",
+    "judgment_api": "https://sci.desaybattery.com/api/external/judgment",
+    "api_key": "请填写云端校验接口的 X-Api-Key",
+    "image_base_url": "http://10.3.5.83:8080/images/customs-check/",
+    "request_timeout_s": 20,
+    "download_workers": 4,
+    "image_base_url_fallback": "http://10.3.5.83:9090/customs-check/"
+  },
+  "images": {
+    "max_file_mb": 3.9,
+    "compress_when_mb": 3.5,
+    "max_dimension": 2600,
+    "jpeg_quality": 88,
+    "categories": [
+      {
+        "code": "A1",
+        "keywords": [
+          "label",
+          "标签"
+        ]
+      },
+      {
+        "code": "A2",
+        "keywords": [
+          "sn",
+          "序列号"
+        ]
+      },
+      {
+        "code": "A3",
+        "keywords": [
+          "topclose",
+          "封口"
+        ]
+      },
+      {
+        "code": "A4",
+        "keywords": [
+          "topopen",
+          "开口"
+        ]
+      },
+      {
+        "code": "B1",
+        "keywords": [
+          "un"
+        ]
+      },
+      {
+        "code": "B2",
+        "keywords": [
+          "b2"
+        ]
+      },
+      {
+        "code": "B3",
+        "keywords": [
+          "b3"
+        ]
+      },
+      {
+        "code": "B4",
+        "keywords": [
+          "b4"
+        ]
+      },
+      {
+        "code": "C1",
+        "keywords": [
+          "c1"
+        ]
+      }
+    ]
+  },
+  "mes": {
+    "enabled": true,
+    "host": "10.3.4.4",
+    "port": 1521,
+    "service_name": "MESDG",
+    "user": "mes",
+    "password_enc": "请用 tools/make_mes_secret.py 生成后粘贴到这里",
+    "connect_timeout_s": 8,
+    "query_timeout_s": 10
+  }
+}

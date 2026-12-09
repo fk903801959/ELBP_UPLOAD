@@ -1,0 +1,8 @@
+playwright>=1.40
+flask>=2.2
+pillow>=9.0
+pywinauto>=0.6.9
+pywin32>=306
+oracledb>=2.0
+pycryptodome>=3.20
+cryptography>=42

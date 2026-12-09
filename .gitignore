@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 本地配置与运行产物（含密码/Key，绝不能提交）
+config.json
+config.local.json
+chrome-profile/
+browser-profiles/
+downloads/
+logs/
+*.log
+
+# 打包产物
+build/
+dist/
+发布包/
+*.spec.bak
+
+# 临时文件
+*.part
+*.crdownload
+
+# 系统/编辑器
+Thumbs.db
+desktop.ini
+.DS_Store
